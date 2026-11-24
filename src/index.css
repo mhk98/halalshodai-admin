@@ -2,42 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream text-gray-800 antialiased;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #F5F5F5;
-}
+/* Rich text content (editor + previews) */
+.prose-content h2 { @apply mb-2 mt-4 text-lg font-semibold; }
+.prose-content h3 { @apply mb-2 mt-3 text-base font-semibold; }
+.prose-content p { @apply my-2 leading-relaxed; }
+.prose-content ul { @apply my-2 list-disc pl-6; }
+.prose-content ol { @apply my-2 list-decimal pl-6; }
+.prose-content blockquote { @apply my-2 border-l-4 border-brand-200 pl-3 italic text-gray-600; }
+.prose-content a { @apply text-brand-700 underline; }
+.prose-content hr { @apply my-4 border-gray-200; }
 
-#root {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  text-align: left;
-  min-height: 100svh;
+/* Print view */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  @page { size: A4; margin: 12mm; }
 }
-
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #111111;
-}
-::-webkit-scrollbar-thumb {
-  background: #737373;
-  border-radius: 2px;
-}
-
-/* Rich editor content styles */
-[contenteditable] h1 { font-size: 1.5rem; font-weight: 700; margin: 0.75rem 0 0.4rem; }
-[contenteditable] h2 { font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0 0.4rem; }
-[contenteditable] h3 { font-size: 1.05rem; font-weight: 700; margin: 0.6rem 0 0.3rem; }
-[contenteditable] p  { margin: 0.4rem 0; }
-[contenteditable] ul { list-style: disc; padding-left: 1.5rem; margin: 0.4rem 0; }
-[contenteditable] ol { list-style: decimal; padding-left: 1.5rem; margin: 0.4rem 0; }
-[contenteditable] li { margin: 0.2rem 0; }
-[contenteditable] strong { font-weight: 700; }
-[contenteditable] em { font-style: italic; }
