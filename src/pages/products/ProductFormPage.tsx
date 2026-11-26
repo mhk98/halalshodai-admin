@@ -20,7 +20,7 @@ import { STORE_URL } from '../../lib/constants';
 
 const variantSchema = z.object({
   id: z.number().optional(),
-  name: z.string().trim().min(1),
+  name: z.string(),
   nameBn: z.string(),
   sku: z.string(),
   regularPrice: z.string(),
@@ -72,6 +72,7 @@ const schema = z
     if (d.hasVariants) {
       if (!d.variants.length) ctx.addIssue({ code: 'custom', path: ['variants'], message: 'variants' });
       d.variants.forEach((v, i) => {
+        if (v.name.trim() === '') ctx.addIssue({ code: 'custom', path: ['variants', i, 'name'], message: 'required' });
         num(['variants', i, 'regularPrice'], v.regularPrice, true);
         num(['variants', i, 'salePrice'], v.salePrice);
         num(['variants', i, 'costPrice'], v.costPrice);
