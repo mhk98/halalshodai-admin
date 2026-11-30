@@ -129,6 +129,7 @@ export interface Product {
   isBestSeller: boolean;
   isNewArrival: boolean;
   isCombo: boolean;
+  freeShipping?: boolean;
   isLowStock?: boolean;
   avgRating: number;
   reviewCount: number;

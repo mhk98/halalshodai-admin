@@ -656,6 +656,8 @@ export const en = {
   'products.flag.isBestSeller': 'Best seller',
   'products.flag.isNewArrival': 'New arrival',
   'products.flag.isCombo': 'Combo pack',
+  'products.flag.freeShipping': 'Free shipping',
+  'products.freeShippingHint': 'When on, orders that include this product have no delivery charge.',
 
   // SEO
   'seo.metaTitle': 'Meta title',

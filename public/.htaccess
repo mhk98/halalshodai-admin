@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Existing files and folders serve normally
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# React routes go to the main app
+RewriteRule ^ index.html [L]

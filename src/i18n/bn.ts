@@ -658,6 +658,8 @@ export const bn: Record<TKey, string> = {
   'products.flag.isBestSeller': 'বেস্ট সেলার',
   'products.flag.isNewArrival': 'নতুন পণ্য',
   'products.flag.isCombo': 'কম্বো প্যাক',
+  'products.flag.freeShipping': 'ফ্রি ডেলিভারি',
+  'products.freeShippingHint': 'চালু থাকলে এই পণ্য আছে এমন অর্ডারে কোনো ডেলিভারি চার্জ যোগ হবে না।',
 
   // SEO
   'seo.metaTitle': 'মেটা টাইটেল',

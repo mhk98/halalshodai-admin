@@ -52,6 +52,7 @@ const schema = z
     isBestSeller: z.boolean(),
     isNewArrival: z.boolean(),
     isCombo: z.boolean(),
+    freeShipping: z.boolean(),
     metaTitle: z.string().max(255),
     metaDescription: z.string().max(500),
     metaKeywords: z.string().max(500),
@@ -108,6 +109,7 @@ function toForm(p?: Product): FormValues {
     stock: p && !p.hasVariants ? s(p.stock) : '0', lowStockThreshold: s(p?.lowStockThreshold ?? 5),
     isActive: p?.isActive ?? true, isFeatured: p?.isFeatured ?? false, isBestSeller: p?.isBestSeller ?? false,
     isNewArrival: p?.isNewArrival ?? false, isCombo: p?.isCombo ?? false,
+    freeShipping: p?.freeShipping ?? false,
     metaTitle: s(p?.metaTitle), metaDescription: s(p?.metaDescription), metaKeywords: s(p?.metaKeywords),
     hasVariants: p?.hasVariants ?? false,
     defaultVariant: Math.max(0, (p?.variants ?? []).findIndex((v) => v.isDefault)),
@@ -129,6 +131,7 @@ function toPayload(d: FormValues) {
     unit: nullIfEmpty(d.unit),
     lowStockThreshold: Number(d.lowStockThreshold || 5),
     isActive: d.isActive, isFeatured: d.isFeatured, isBestSeller: d.isBestSeller, isNewArrival: d.isNewArrival, isCombo: d.isCombo,
+    freeShipping: d.freeShipping,
     metaTitle: nullIfEmpty(d.metaTitle), metaDescription: nullIfEmpty(d.metaDescription), metaKeywords: nullIfEmpty(d.metaKeywords),
     images: d.images.map((img, i) => ({ ...(img.id ? { id: img.id } : {}), url: img.url, storageKey: img.storageKey ?? null, alt: img.alt ?? null, isPrimary: i === 0 })),
   };
@@ -353,6 +356,10 @@ export default function ProductFormPage() {
               {(['isActive', 'isFeatured', 'isBestSeller', 'isNewArrival', 'isCombo'] as const).map((k) => (
                 <Controller key={k} control={control} name={k} render={({ field }) => <Switch checked={field.value} onChange={field.onChange} label={t(`products.flag.${k}`)} />} />
               ))}
+              <div className="border-t border-gray-100 pt-3">
+                <Controller control={control} name="freeShipping" render={({ field }) => <Switch checked={field.value} onChange={field.onChange} label={t('products.flag.freeShipping')} />} />
+                <p className="mt-1.5 text-xs text-gray-500">{t('products.freeShippingHint')}</p>
+              </div>
             </div>
           </Card>
           <Card title={t('products.organization')}>
